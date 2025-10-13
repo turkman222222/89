@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="4d7b65e2397c42dabf8e536614fc0c20" Name="Diagram1">
+        <EntityTypeShape EntityType="baseModel.adress" Width="1.5" PointX="8" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.category" Width="1.5" PointX="0.75" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.ed_izm" Width="1.5" PointX="0.75" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.post" Width="1.5" PointX="0.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.proizvod" Width="1.5" PointX="0.75" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.role" Width="1.5" PointX="5.75" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.status" Width="1.5" PointX="8" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.sysdiagrams" Width="1.5" PointX="2.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.Tovar" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.users" Width="1.5" PointX="8" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="baseModel.zakaz" Width="1.5" PointX="10.25" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="baseModel.FK_zakaz_adress" ManuallyRouted="false" />
+        <AssociationConnector Association="baseModel.FK_Tovar_category" ManuallyRouted="false" />
+        <AssociationConnector Association="baseModel.FK_Tovar_ed_izm" ManuallyRouted="false" />
+        <AssociationConnector Association="baseModel.FK_Tovar_post" ManuallyRouted="false" />
+        <AssociationConnector Association="baseModel.FK_Tovar_proizvod" ManuallyRouted="false" />
+        <AssociationConnector Association="baseModel.FK_users_role" ManuallyRouted="false" />
+        <AssociationConnector Association="baseModel.FK_zakaz_status" ManuallyRouted="false" />
+        <AssociationConnector Association="baseModel.FK_zakaz_users" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
