@@ -19,7 +19,7 @@
         <TextBlock Grid.Row="0" Text="Список продуктов" FontSize="16" FontWeight="Bold" Margin="10"/>
 
         <!-- ListView с изображениями -->
-        <ListView x:Name="listprodukts" Grid.Row="1" Margin="10,29,10,10">
+        <ListView x:Name="listprodukts" Grid.Row="1" Margin="10,29,10,10" >
             <ListView.ItemTemplate>
                 <DataTemplate>
                     <Grid Margin="5">
@@ -39,13 +39,13 @@
                         <!-- Информация о продукте -->
                         <StackPanel Grid.Column="1" Orientation="Vertical" Margin="10,0,0,0">
                             <TextBlock>
-     <Run FontWeight="Bold">Артикул товара:</Run>
-     <Run Text="{Binding  artical}"/>
+     <Run FontWeight="Bold">Название товара :</Run>
+     <Run Text="{Binding  ProductName}"/>
                             </TextBlock>
                             
                                 <TextBlock>
-    <Run FontWeight="Bold">Наименивание товара:</Run>
-    <Run Text="{Binding name}"/>
+    <Run FontWeight="Bold">Категория:</Run>
+    <Run Text="{Binding CategoryID.CategoryName}"/>
 </TextBlock>
                                 <TextBlock>
     <Run FontWeight="Bold">единица измерения:</Run>
@@ -56,7 +56,7 @@
     <Run Text="{Binding post1.name}"/>
                                     </TextBlock><TextBlock>
     <Run FontWeight="Bold">Производитель:</Run>
-    <Run Text="{Binding proizvod1.name}"/>
+    <Run Text="{Binding Manufacturers.ManufacturerName}"/>
 </TextBlock>
                                     
 
@@ -74,7 +74,7 @@
                             </TextBlock>
                             <TextBlock TextWrapping="Wrap">
                                 <Run FontWeight="Bold">Описание:</Run>
-                                <Run Text="{Binding discription}"/>
+                                <Run Text="{Binding Description}"/>
                             </TextBlock>
                         </StackPanel>
                     </Grid>

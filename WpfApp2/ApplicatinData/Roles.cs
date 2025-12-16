@@ -12,18 +12,19 @@ namespace WpfApp2.ApplicatinData
     using System;
     using System.Collections.Generic;
     
-    public partial class category
+    public partial class Roles
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public category()
+        public Roles()
         {
-            this.Tovar = new HashSet<Tovar>();
+            this.Users = new HashSet<Users>();
         }
     
-        public int id { get; set; }
-        public string name { get; set; }
+        public int RoleID { get; set; }
+        public string RoleName { get; set; }
+        public string Description { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Tovar> Tovar { get; set; }
+        public virtual ICollection<Users> Users { get; set; }
     }
 }

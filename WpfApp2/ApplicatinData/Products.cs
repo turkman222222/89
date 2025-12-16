@@ -12,18 +12,31 @@ namespace WpfApp2.ApplicatinData
     using System;
     using System.Collections.Generic;
     
-    public partial class ed_izm
+    public partial class Products
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public ed_izm()
+        public Products()
         {
-            this.Tovar = new HashSet<Tovar>();
+            this.OrderItems = new HashSet<OrderItems>();
         }
     
-        public int id { get; set; }
-        public string name { get; set; }
+        public int ProductID { get; set; }
+        public string ProductName { get; set; }
+        public string Description { get; set; }
+        public Nullable<int> CategoryID { get; set; }
+        public Nullable<int> ManufacturerID { get; set; }
+        public Nullable<int> SupplierID { get; set; }
+        public decimal Price { get; set; }
+        public Nullable<decimal> OldPrice { get; set; }
+        public string Color { get; set; }
+        public string Size { get; set; }
+        public Nullable<int> StockQuantity { get; set; }
+        public string ImagePath { get; set; }
     
+        public virtual Categories Categories { get; set; }
+        public virtual Manufacturers Manufacturers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Tovar> Tovar { get; set; }
+        public virtual ICollection<OrderItems> OrderItems { get; set; }
+        public virtual Suppliers Suppliers { get; set; }
     }
 }

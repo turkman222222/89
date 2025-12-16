@@ -24,22 +24,22 @@ namespace WpfApp2.Pages
         public Produkt()
         {
             InitializeComponent();
-            List<Tovar> products = AppConnect.baseModel.Tovar.ToList();
+            List<Products> products = AppConnect.baseModel.Products.ToList();
             
-            listprodukts.ItemsSource = AppConnect.baseModel.category.ToList();
-            listprodukts.ItemsSource = AppConnect.baseModel.post.ToList();
-            listprodukts.ItemsSource = AppConnect.baseModel.proizvod.ToList();
+            listprodukts.ItemsSource = AppConnect.baseModel.Categories.ToList();
+           
+            listprodukts.ItemsSource = AppConnect.baseModel.Manufacturers.ToList();
             discauntcombo.Items.Add("Время");
             discauntcombo.Items.Add("по возрастанию");
             discauntcombo.Items.Add("по убыванию");
             //discauntcombo.SelectedIndex = 0;
 
             catecoriacombo.SelectedIndex = 0;
-            var category = AppConnect.baseModel.category;
+            var category = AppConnect.baseModel.Categories;
             catecoriacombo.Items.Add("Категория");
             foreach (var item in category)
             {
-                catecoriacombo.Items.Add(item.name);
+                catecoriacombo.Items.Add(item.CategoryName);
             }
 
 
@@ -73,16 +73,16 @@ namespace WpfApp2.Pages
             var products = FindProduct();
             listprodukts.ItemsSource = products;
         }
-        public Tovar[] FindProduct()
+        public Products[] FindProduct()
         {
             // В переменную product записываем список из таблицы Product
-            var product = AppConnect.baseModel.Tovar.ToList();
+            var product = AppConnect.baseModel.Products.ToList();
             var productall = product;
 
             // Поиск по названию ProductName1
             if (textsearch != null && !string.IsNullOrEmpty(textsearch.Text))
             {
-                product = product.Where(x => x.discription.ToLower().Contains(textsearch.Text.ToLower())).ToList();
+                product = product.Where(x => x.Description.ToLower().Contains(textsearch.Text.ToLower())).ToList();
             }
 
             // Фильтрация по скидке
@@ -91,9 +91,9 @@ namespace WpfApp2.Pages
                 switch (discauntcombo.SelectedIndex)
                 {
                     case 1:
-                        product = product.OrderBy(x => x.discount).ToList(); break;
+                        product = product.OrderBy(x => x.StockQuantity).ToList(); break;
                     case 2:
-                        product = product.OrderByDescending(x => x.discount).ToList();
+                        product = product.OrderByDescending(x => x.StockQuantity).ToList();
                         break;
 
                 }
@@ -116,7 +116,7 @@ namespace WpfApp2.Pages
             {
                 // Предположим, что в ComboCategory загружены объекты Category, и мы хотим выбрать продукты с id_category равным выбранной категории
                 var selectedCategory = catecoriacombo.SelectedIndex;
-                product = product.Where(x => x.id == selectedCategory).ToList();
+                product = product.Where(x => x.ProductID == selectedCategory).ToList();
             }
 
             // Количество элементов найденных
@@ -131,6 +131,8 @@ namespace WpfApp2.Pages
 
             return product.ToArray();
         }
+
+       
     }
     }
 

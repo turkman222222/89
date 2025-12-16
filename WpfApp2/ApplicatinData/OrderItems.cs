@@ -12,19 +12,15 @@ namespace WpfApp2.ApplicatinData
     using System;
     using System.Collections.Generic;
     
-    public partial class zakaz
+    public partial class OrderItems
     {
-        public int id { get; set; }
-        public string artical { get; set; }
-        public Nullable<System.DateTime> date_zak { get; set; }
-        public Nullable<System.DateTime> date_dos { get; set; }
-        public Nullable<int> adress { get; set; }
-        public Nullable<int> customer { get; set; }
-        public Nullable<int> code { get; set; }
-        public Nullable<int> status { get; set; }
+        public int OrderItemID { get; set; }
+        public int OrderID { get; set; }
+        public int ProductID { get; set; }
+        public int Quantity { get; set; }
+        public decimal Price { get; set; }
     
-        public virtual adress adress1 { get; set; }
-        public virtual status status1 { get; set; }
-        public virtual users users { get; set; }
+        public virtual Orders Orders { get; set; }
+        public virtual Products Products { get; set; }
     }
 }

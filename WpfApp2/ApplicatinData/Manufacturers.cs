@@ -12,18 +12,19 @@ namespace WpfApp2.ApplicatinData
     using System;
     using System.Collections.Generic;
     
-    public partial class proizvod
+    public partial class Manufacturers
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public proizvod()
+        public Manufacturers()
         {
-            this.Tovar = new HashSet<Tovar>();
+            this.Products = new HashSet<Products>();
         }
     
-        public int id { get; set; }
-        public string name { get; set; }
+        public int ManufacturerID { get; set; }
+        public string ManufacturerName { get; set; }
+        public string Country { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Tovar> Tovar { get; set; }
+        public virtual ICollection<Products> Products { get; set; }
     }
 }

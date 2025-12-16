@@ -12,18 +12,23 @@ namespace WpfApp2.ApplicatinData
     using System;
     using System.Collections.Generic;
     
-    public partial class role
+    public partial class Orders
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public role()
+        public Orders()
         {
-            this.users = new HashSet<users>();
+            this.OrderItems = new HashSet<OrderItems>();
         }
     
-        public int id { get; set; }
-        public string name { get; set; }
+        public int OrderID { get; set; }
+        public int UserID { get; set; }
+        public Nullable<System.DateTime> OrderDate { get; set; }
+        public string Status { get; set; }
+        public Nullable<decimal> TotalAmount { get; set; }
+        public string ShippingAddress { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<users> users { get; set; }
+        public virtual ICollection<OrderItems> OrderItems { get; set; }
+        public virtual Users Users { get; set; }
     }
 }

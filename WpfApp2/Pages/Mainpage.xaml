@@ -10,11 +10,18 @@
 
     <Grid Background="#FF449A49">
         <PasswordBox x:Name="password" HorizontalAlignment="Left" Margin="338,154,0,0" VerticalAlignment="Top" Width="120"/>
-        <TextBox x:Name="login" HorizontalAlignment="Left" Margin="338,102,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120"/>
+        <TextBox x:Name="login" HorizontalAlignment="Left" Margin="338,102,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" TextChanged="login_TextChanged"/>
         <TextBlock HorizontalAlignment="Left" Margin="336,133,0,0" TextWrapping="Wrap" Text="Пароль" VerticalAlignment="Top"/>
         <TextBlock HorizontalAlignment="Left" Margin="338,81,0,0" TextWrapping="Wrap" Text="Логин" VerticalAlignment="Top"/>
         <TextBlock HorizontalAlignment="Center" Margin="0,31,0,0" TextWrapping="Wrap" Text="Авторизация" VerticalAlignment="Top"/>
         <Button Content="Войти" HorizontalAlignment="Left" Margin="335,194,0,0" VerticalAlignment="Top" Click="Button_Click" Width="123"/>
-
+        <Button x:Name="reg_btn" Content="Зарегестрироваться" HorizontalAlignment="Left" Margin="341,225,0,0" VerticalAlignment="Top" Click="reg_btn_Click"/>
+        <Button x:Name="GuestButton" 
+        Content="Войти как гость" 
+        HorizontalAlignment="Center" 
+        Margin="0,269,0,0" 
+        VerticalAlignment="Top" 
+        Width="120"
+        Click="GuestButton_Click" RenderTransformOrigin="-0.159,-5.161"/>
     </Grid>
 </Page>

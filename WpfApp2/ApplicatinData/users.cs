@@ -12,22 +12,27 @@ namespace WpfApp2.ApplicatinData
     using System;
     using System.Collections.Generic;
     
-    public partial class users
+    public partial class Users
     {
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
-        public users()
+        public Users()
         {
-            this.zakaz = new HashSet<zakaz>();
+            this.Orders = new HashSet<Orders>();
         }
     
-        public int id { get; set; }
-        public Nullable<int> role { get; set; }
-        public string FIO { get; set; }
-        public string login { get; set; }
+        public int UserID { get; set; }
+        public string Username { get; set; }
+        public string Email { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+        public string Phone { get; set; }
+        public string Address { get; set; }
+        public int RoleID { get; set; }
         public string password { get; set; }
+        public string login { get; set; }
     
-        public virtual role role1 { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<zakaz> zakaz { get; set; }
+        public virtual ICollection<Orders> Orders { get; set; }
+        public virtual Roles Roles { get; set; }
     }
 }

@@ -13,10 +13,10 @@ namespace WpfApp2.ApplicatinData
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class baseEntities4 : DbContext
+    public partial class sewingEntities2 : DbContext
     {
-        public baseEntities4()
-            : base("name=baseEntities4")
+        public sewingEntities2()
+            : base("name=sewingEntities2")
         {
         }
     
@@ -25,16 +25,14 @@ namespace WpfApp2.ApplicatinData
             throw new UnintentionalCodeFirstException();
         }
     
-        public virtual DbSet<adress> adress { get; set; }
-        public virtual DbSet<category> category { get; set; }
-        public virtual DbSet<ed_izm> ed_izm { get; set; }
-        public virtual DbSet<post> post { get; set; }
-        public virtual DbSet<proizvod> proizvod { get; set; }
-        public virtual DbSet<role> role { get; set; }
-        public virtual DbSet<status> status { get; set; }
+        public virtual DbSet<Categories> Categories { get; set; }
+        public virtual DbSet<Manufacturers> Manufacturers { get; set; }
+        public virtual DbSet<OrderItems> OrderItems { get; set; }
+        public virtual DbSet<Orders> Orders { get; set; }
+        public virtual DbSet<Products> Products { get; set; }
+        public virtual DbSet<Roles> Roles { get; set; }
+        public virtual DbSet<Suppliers> Suppliers { get; set; }
         public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public virtual DbSet<Tovar> Tovar { get; set; }
-        public virtual DbSet<users> users { get; set; }
-        public virtual DbSet<zakaz> zakaz { get; set; }
+        public virtual DbSet<Users> Users { get; set; }
     }
 }
