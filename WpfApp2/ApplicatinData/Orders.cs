@@ -26,9 +26,15 @@ namespace WpfApp2.ApplicatinData
         public string Status { get; set; }
         public Nullable<decimal> TotalAmount { get; set; }
         public string ShippingAddress { get; set; }
+        public Nullable<int> StatusID { get; set; }
+        public Nullable<int> DeliveryMethodID { get; set; }
+        public string TrackingNumber { get; set; }
+        public string PaymentMethod { get; set; }
     
+        public virtual DeliveryMethods DeliveryMethods { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderItems> OrderItems { get; set; }
+        public virtual OrderStatuses OrderStatuses { get; set; }
         public virtual Users Users { get; set; }
     }
 }

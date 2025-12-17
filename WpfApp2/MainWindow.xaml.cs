@@ -25,9 +25,9 @@ namespace WpfApp2
         public MainWindow()
         {
             InitializeComponent();
-            AppConnect.baseModel = new sewingEntities2();
-            AppFrme.frameMain = Frmmain3;
-            Frmmain3.Navigate(new Mainpage());
+            AppConnect.baseModel = new sewingEntities3();
+            AppFrme.frameMain = MainFrame;
+            MainFrame.Navigate(new Mainpage());
         }
     }
 }

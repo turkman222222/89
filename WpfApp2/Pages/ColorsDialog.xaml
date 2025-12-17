@@ -1,0 +1,57 @@
+﻿<Window x:Class="WpfApp2.Dialogs.ColorsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Цвет" 
+        Height="250" Width="400"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Grid.Row="0" Text="{Binding WindowTitle}" 
+                   FontSize="16" FontWeight="Bold" Margin="0,0,0,15"/>
+
+        <!-- Название цвета -->
+        <TextBlock Grid.Row="1" Text="Название цвета:" 
+                   FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox Grid.Row="1" x:Name="txtColorName" 
+                 Text="{Binding ColorName, UpdateSourceTrigger=PropertyChanged}"
+                 Height="30" Margin="0,25,0,10" FontSize="14"/>
+
+        <!-- HEX-код -->
+        <TextBlock Grid.Row="2" Text="HEX-код:" 
+                   FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox Grid.Row="2" x:Name="txtHexCode" 
+                 Text="{Binding HexCode, UpdateSourceTrigger=PropertyChanged}"
+                 Height="30" Margin="0,25,0,10" FontSize="14" MaxLength="7"/>
+
+        <!-- Ошибки -->
+        <Border Grid.Row="3" x:Name="errorBorder" 
+                Background="#FFFFE0E0" BorderBrush="#FFFF0000" 
+                BorderThickness="1" Margin="0,0,0,15" Padding="10"
+                Visibility="Collapsed">
+            <TextBlock x:Name="txtError" TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Кнопки -->
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="btnSave" Content="Сохранить" Width="100" Height="30"
+                    Click="btnSave_Click" Background="#FF27AE60" Foreground="White"
+                    Margin="0,0,10,0"/>
+            <Button x:Name="btnCancel" Content="Отмена" Width="100" Height="30"
+                    Click="btnCancel_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>

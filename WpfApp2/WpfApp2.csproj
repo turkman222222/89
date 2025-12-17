@@ -78,8 +78,19 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ApplicatinData\AppConnect.cs" />
+    <Compile Include="ApplicatinData\AppData.cs" />
     <Compile Include="ApplicatinData\AppFrme.cs" />
+    <Compile Include="ApplicatinData\CartItem.cs" />
     <Compile Include="ApplicatinData\Categories.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ApplicatinData\Colors.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ApplicatinData\Countries.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ApplicatinData\DeliveryMethods.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
     <Compile Include="ApplicatinData\Manufacturers.cs">
@@ -106,6 +117,9 @@
     <Compile Include="ApplicatinData\Orders.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
+    <Compile Include="ApplicatinData\OrderStatuses.cs">
+      <DependentUpon>Model1.tt</DependentUpon>
+    </Compile>
     <Compile Include="ApplicatinData\Products.cs">
       <DependentUpon>Model1.tt</DependentUpon>
     </Compile>
@@ -125,7 +139,51 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
+    <Page Include="Pages\AdminPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\CartPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\CategoryDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ChangePasswordDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ColorsDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\CountriesDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\EditProductPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\GuestProdukt.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\Mainpage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ManagerPanel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ManufacturerDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\OrderStatusesDialog.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -137,16 +195,77 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\RoleChangeDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\StatusChangeDialog.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\UserCabinet.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\UserProdukt.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Pages\AdminPanel.xaml.cs">
+      <DependentUpon>AdminPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\CartPage.xaml.cs">
+      <DependentUpon>CartPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\CategoryDialog.xaml.cs">
+      <DependentUpon>CategoryDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ChangePasswordDialog.xaml.cs">
+      <DependentUpon>ChangePasswordDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ColorsDialog.xaml.cs">
+      <DependentUpon>ColorsDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\CountriesDialog.xaml.cs">
+      <DependentUpon>CountriesDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\EditProductPage.xaml.cs">
+      <DependentUpon>EditProductPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\GuestProdukt.xaml.cs">
+      <DependentUpon>GuestProdukt.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\Mainpage.xaml.cs">
       <DependentUpon>Mainpage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ManagerPanel.xaml.cs">
+      <DependentUpon>ManagerPanel.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ManufacturerDialog.xaml.cs">
+      <DependentUpon>ManufacturerDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\OrderStatusesDialog.xaml.cs">
+      <DependentUpon>OrderStatusesDialog.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\Produkt.xaml.cs">
       <DependentUpon>Produkt.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\reg.xaml.cs">
       <DependentUpon>reg.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\RoleChangeDialog.xaml.cs">
+      <DependentUpon>RoleChangeDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\StatusChangeDialog.xaml.cs">
+      <DependentUpon>StatusChangeDialog.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\UserCabinet.xaml.cs">
+      <DependentUpon>UserCabinet.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\UserProdukt.xaml.cs">
+      <DependentUpon>UserProdukt.xaml</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs">
       <SubType>Code</SubType>
@@ -185,27 +304,9 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="imagess\material_10.jpeg" />
-    <Resource Include="imagess\material_11.jpeg" />
-    <Resource Include="imagess\material_12.jpeg" />
-    <Resource Include="imagess\material_13.jpeg" />
-    <Resource Include="imagess\material_14.jpeg" />
-    <Resource Include="imagess\material_15.jpeg" />
-    <Resource Include="imagess\material_16.jpeg" />
-    <Resource Include="imagess\material_17.jpeg" />
-    <Resource Include="imagess\material_18.jpeg" />
-    <Resource Include="imagess\material_19.jpeg" />
-    <Resource Include="imagess\material_2.jpeg" />
-    <Resource Include="imagess\material_20.jpeg" />
-    <Resource Include="imagess\material_21.jpeg" />
-    <Resource Include="imagess\material_22.jpeg" />
-    <Resource Include="imagess\material_3.jpeg" />
-    <Resource Include="imagess\material_4.jpeg" />
-    <Resource Include="imagess\material_5.jpeg" />
-    <Resource Include="imagess\material_6.jpeg" />
-    <Resource Include="imagess\material_7.jpeg" />
-    <Resource Include="imagess\material_8.jpeg" />
-    <Resource Include="imagess\material_9.jpeg" />
+    <Resource Include="imagess\1.jpg" />
+    <Resource Include="imagess\2.jpg" />
+    <Resource Include="imagess\3.jpg" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="ApplicatinData\Model1.Context.tt">

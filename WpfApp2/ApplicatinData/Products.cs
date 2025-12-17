@@ -32,8 +32,25 @@ namespace WpfApp2.ApplicatinData
         public string Size { get; set; }
         public Nullable<int> StockQuantity { get; set; }
         public string ImagePath { get; set; }
-    
+        public Nullable<int> ColorID { get; set; }
+        public string CurrentPhoto
+        {
+            get
+            {
+                if (String.IsNullOrEmpty(ImagePath) || String.IsNullOrEmpty(ImagePath))
+                {
+                    return "/imagess/material.png";
+
+                }
+                else
+                {
+                    return "/imagess/" + ImagePath;
+                }
+            }
+        }
+
         public virtual Categories Categories { get; set; }
+        public virtual Colors Colors { get; set; }
         public virtual Manufacturers Manufacturers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<OrderItems> OrderItems { get; set; }

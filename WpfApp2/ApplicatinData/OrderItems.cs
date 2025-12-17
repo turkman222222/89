@@ -19,6 +19,7 @@ namespace WpfApp2.ApplicatinData
         public int ProductID { get; set; }
         public int Quantity { get; set; }
         public decimal Price { get; set; }
+        public Nullable<decimal> TotalPrice { get; set; }
     
         public virtual Orders Orders { get; set; }
         public virtual Products Products { get; set; }

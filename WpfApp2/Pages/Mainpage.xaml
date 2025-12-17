@@ -6,22 +6,120 @@
       xmlns:local="clr-namespace:WpfApp2.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="Mainpage">
+      Title="Mainpage"
+      Background="White">
 
-    <Grid Background="#FF449A49">
-        <PasswordBox x:Name="password" HorizontalAlignment="Left" Margin="338,154,0,0" VerticalAlignment="Top" Width="120"/>
-        <TextBox x:Name="login" HorizontalAlignment="Left" Margin="338,102,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" TextChanged="login_TextChanged"/>
-        <TextBlock HorizontalAlignment="Left" Margin="336,133,0,0" TextWrapping="Wrap" Text="Пароль" VerticalAlignment="Top"/>
-        <TextBlock HorizontalAlignment="Left" Margin="338,81,0,0" TextWrapping="Wrap" Text="Логин" VerticalAlignment="Top"/>
-        <TextBlock HorizontalAlignment="Center" Margin="0,31,0,0" TextWrapping="Wrap" Text="Авторизация" VerticalAlignment="Top"/>
-        <Button Content="Войти" HorizontalAlignment="Left" Margin="335,194,0,0" VerticalAlignment="Top" Click="Button_Click" Width="123"/>
-        <Button x:Name="reg_btn" Content="Зарегестрироваться" HorizontalAlignment="Left" Margin="341,225,0,0" VerticalAlignment="Top" Click="reg_btn_Click"/>
-        <Button x:Name="GuestButton" 
-        Content="Войти как гость" 
-        HorizontalAlignment="Center" 
-        Margin="0,269,0,0" 
-        VerticalAlignment="Top" 
-        Width="120"
-        Click="GuestButton_Click" RenderTransformOrigin="-0.159,-5.161"/>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="300"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Панель входа -->
+        <Border Grid.Row="1" Grid.Column="1" Grid.RowSpan="5"
+                Background="#FFF5F5F5" 
+                BorderBrush="#FFE0E0E0" 
+                BorderThickness="1"
+                CornerRadius="10"
+                Padding="20">
+
+            <StackPanel>
+                <!-- Заголовок -->
+                <TextBlock Text="Авторизация" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,20"/>
+
+                <!-- Логин -->
+                <TextBlock Text="Логин:" 
+                           FontWeight="Bold"
+                           Margin="0,0,0,5"/>
+                <TextBox x:Name="login" 
+                         Height="35" 
+                         Padding="5"
+                         VerticalContentAlignment="Center"
+                         FontSize="14"/>
+
+                <!-- Пароль -->
+                <TextBlock Text="Пароль:" 
+                           FontWeight="Bold"
+                           Margin="0,10,0,5"/>
+                <PasswordBox x:Name="password" 
+                             Height="35" 
+                             Padding="5"
+                             VerticalContentAlignment="Center"
+                             FontSize="14"/>
+
+                <!-- Кнопка входа -->
+                <Button x:Name="enter_btn" 
+                        Content="Войти" 
+                        Height="40"
+                        Margin="0,20,0,10"
+                        Background="#FF3498DB"
+                        Foreground="White"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Click="Button_Click"/>
+
+                <!-- Кнопка входа как гость -->
+                <Button Content="Войти как гость" 
+                        Height="35"
+                        Margin="0,0,0,10"
+                        Background="Transparent"
+                        Foreground="#FF3498DB"
+                        BorderBrush="#FF3498DB"
+                        BorderThickness="1"
+                        Click="GuestButton_Click"/>
+
+                <!-- Кнопка регистрации -->
+                <Button x:Name="reg_btn" 
+                        Content="Регистрация" 
+                        Height="35"
+                        Background="Transparent"
+                        Foreground="#FF7F8C8D"
+                        BorderBrush="#FF7F8C8D"
+                        BorderThickness="1"
+                        Click="reg_btn_Click"/>
+
+                <!-- Подсказка -->
+                <TextBlock Text="Для входа как гость введите 'гость' в поле логина" 
+                           FontSize="11" 
+                           Foreground="Gray"
+                           TextWrapping="Wrap"
+                           Margin="0,10,0,0"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+        </Border>
+
+        <!-- Логотип или приветствие -->
+        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
+                   Text="Добро пожаловать в магазин швейных изделий"
+                   FontSize="18"
+                   FontWeight="SemiBold"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Margin="0,0,0,30"/>
+
+        <!-- Информация о системе -->
+        <TextBlock Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3"
+                   Text="Система управления товарами © 2024"
+                   FontSize="11"
+                   Foreground="Gray"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   Margin="0,10,0,10"/>
     </Grid>
 </Page>

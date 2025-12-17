@@ -30,6 +30,8 @@ namespace WpfApp2.ApplicatinData
         public int RoleID { get; set; }
         public string password { get; set; }
         public string login { get; set; }
+        public Nullable<System.DateTime> RegistrationDate { get; set; }
+        public Nullable<System.DateTime> LastLogin { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Orders> Orders { get; set; }

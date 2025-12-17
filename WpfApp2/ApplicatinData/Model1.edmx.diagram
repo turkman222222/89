@@ -4,20 +4,28 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="3e1a7e4cf67a4bc4a7bb6cbeaf63dc1b" Name="Diagram1">
-        <EntityTypeShape EntityType="sewingModel.Categories" Width="1.5" PointX="0.75" PointY="2.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="sewingModel.Manufacturers" Width="1.5" PointX="0.75" PointY="5.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="sewingModel.OrderItems" Width="1.5" PointX="5.25" PointY="1.875" IsExpanded="true" />
-        <EntityTypeShape EntityType="sewingModel.Orders" Width="1.5" PointX="3" PointY="11.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="sewingModel.Products" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
-        <EntityTypeShape EntityType="sewingModel.Roles" Width="1.5" PointX="1.5" PointY="16.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="sewingModel.Suppliers" Width="1.5" PointX="0.75" PointY="8.125" IsExpanded="true" />
-        <EntityTypeShape EntityType="sewingModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="5.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="sewingModel.Users" Width="1.5" PointX="0.75" PointY="11.375" IsExpanded="true" />
+      <Diagram DiagramId="84074b9c7ebf43469046b271a96203cb" Name="Diagram1">
+        <EntityTypeShape EntityType="sewingModel.Categories" Width="1.5" PointX="3" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.Colors" Width="1.5" PointX="3" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.Countries" Width="1.5" PointX="0.75" PointY="2.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.DeliveryMethods" Width="1.5" PointX="3" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.Manufacturers" Width="1.5" PointX="3" PointY="2.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.OrderItems" Width="1.5" PointX="7.5" PointY="2" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.Orders" Width="1.5" PointX="5.25" PointY="17.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.OrderStatuses" Width="1.5" PointX="3" PointY="17.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.Products" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.Roles" Width="1.5" PointX="0.75" PointY="21.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.Suppliers" Width="1.5" PointX="3" PointY="10.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.sysdiagrams" Width="1.5" PointX="5.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="sewingModel.Users" Width="1.5" PointX="3" PointY="20.25" IsExpanded="true" />
         <AssociationConnector Association="sewingModel.FK_Products_Categories" ManuallyRouted="false" />
+        <AssociationConnector Association="sewingModel.FK_Products_Colors" ManuallyRouted="false" />
+        <AssociationConnector Association="sewingModel.FK_Manufacturers_Countries" ManuallyRouted="false" />
+        <AssociationConnector Association="sewingModel.FK_Orders_DeliveryMethods" ManuallyRouted="false" />
         <AssociationConnector Association="sewingModel.FK_Products_Manufacturers" ManuallyRouted="false" />
         <AssociationConnector Association="sewingModel.FK_OrderItems_Orders" ManuallyRouted="false" />
         <AssociationConnector Association="sewingModel.FK_OrderItems_Products" ManuallyRouted="false" />
+        <AssociationConnector Association="sewingModel.FK_Orders_OrderStatuses" ManuallyRouted="false" />
         <AssociationConnector Association="sewingModel.FK_Orders_Users" ManuallyRouted="false" />
         <AssociationConnector Association="sewingModel.FK_Products_Suppliers" ManuallyRouted="false" />
         <AssociationConnector Association="sewingModel.FK_Users_Roles" ManuallyRouted="false" />

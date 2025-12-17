@@ -22,8 +22,9 @@ namespace WpfApp2.ApplicatinData
     
         public int ManufacturerID { get; set; }
         public string ManufacturerName { get; set; }
-        public string Country { get; set; }
+        public Nullable<int> CountryID { get; set; }
     
+        public virtual Countries Countries { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Products> Products { get; set; }
     }
