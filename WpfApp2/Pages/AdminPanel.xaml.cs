@@ -233,7 +233,7 @@ namespace WpfApp2.Pages
                         if (manufacturerInDb != null)
                         {
                             manufacturerInDb.ManufacturerName = dialog.NewManufacturer.ManufacturerName;
-                            manufacturerInDb.Country = dialog.NewManufacturer.Country;
+                            manufacturerInDb.CountryID = dialog.NewManufacturer.CountryID;
                             AppConnect.baseModel.SaveChanges();
                             LoadData();
                             MessageBox.Show("Производитель обновлен", "Успех",

@@ -8,6 +8,6 @@ namespace WpfApp2.ApplicatinData
 {
     internal class AppConnect
     {
-        public static sewingEntities3 baseModel;
+        public static sewingEntities4 baseModel;
     }
 }

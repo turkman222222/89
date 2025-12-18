@@ -3,149 +3,416 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-      xmlns:local="clr-namespace:WpfApp2.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="reg">
+      d:DesignHeight="700" d:DesignWidth="1000"
+      Title="Регистрация - Швейный магазин"
+      Background="White">
 
     <Grid>
-        <!-- Текстовое поле для логина -->
-        <Grid HorizontalAlignment="Left" Margin="400,96,0,0" VerticalAlignment="Top" Width="120" Height="23">
-            <TextBox x:Name="Username_txt" TextWrapping="Wrap"/>
-            <TextBlock Text="Введите логин" Foreground="DarkGray" IsHitTestVisible="False" Margin="0,-23,0,23">
-                <TextBlock.Style>
-                    <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Visibility" Value="Visible"/>
-                        <Style.Triggers>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding Text, ElementName=Username_txt}" Value=""/>
-                                    <Condition Binding="{Binding IsFocused, ElementName=Username_txt}" Value="False"/>
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Visibility" Value="Visible"/>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
+        <!-- Разделение на две колонки -->
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.5*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая часть с изображением -->
+        <Grid Grid.Column="0" Background="#4A90E2">
+           
+
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="500">
+                <!-- Иконка -->
+                <Viewbox Width="120" Height="120" Margin="0,0,0,30">
+                    <Path Data="M12,4C13.1,4 14,4.9 14,6C14,7.1 13.1,8 12,8C10.9,8 10,7.1 10,6C10,4.9 10.9,4 12,4M21,19V20H3V19C3,16.33 9,15 12,15C15,15 21,16.33 21,19Z" 
+                          Fill="White" Opacity="0.8"/>
+                </Viewbox>
+
+                <!-- Заголовок -->
+                <TextBlock Text="Добро пожаловать" 
+                           Foreground="White" 
+                           FontSize="36" 
+                           FontWeight="Bold" 
+                           TextAlignment="Center"
+                           Margin="0,0,0,20"/>
+
+                <!-- Подзаголовок -->
+                <TextBlock Text="Создайте аккаунт для доступа к эксклюзивным предложениям" 
+                           Foreground="White" 
+                           FontSize="18" 
+                           TextAlignment="Center"
+                           Opacity="0.9"
+                           TextWrapping="Wrap"
+                           Width="400"
+                           Margin="0,0,0,40"/>
+
+                <!-- Преимущества -->
+                <StackPanel Margin="0,20,0,0">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                        <Ellipse Width="10" Height="10" Fill="#4CD964" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Доступ к скидкам и акциям" Foreground="White" FontSize="16"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                        <Ellipse Width="10" Height="10" Fill="#4CD964" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="История заказов" Foreground="White" FontSize="16"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
+                        <Ellipse Width="10" Height="10" Fill="#4CD964" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Быстрое оформление заказов" Foreground="White" FontSize="16"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
         </Grid>
 
-        <!-- Текстовое поле для email -->
-        <Grid HorizontalAlignment="Left" Margin="400,137,0,0" VerticalAlignment="Top" Width="120" Height="23">
-            <TextBox x:Name="Email_txt" TextWrapping="Wrap" Margin="0,10,0,-10"/>
-            <TextBlock Text="Введите email" Foreground="DarkGray" IsHitTestVisible="False" Margin="0,-13,0,13">
-                <TextBlock.Style>
-                    <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Visibility" Value="Visible"/>
-                        <Style.Triggers>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding Text, ElementName=Email_txt}" Value=""/>
-                                    <Condition Binding="{Binding IsFocused, ElementName=Email_txt}" Value="False"/>
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Visibility" Value="Visible"/>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-        </Grid>
+        <!-- Правая часть с формой регистрации -->
+        <Border Grid.Column="1" Background="White" Padding="40,60,40,40">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel>
+                    <!-- Заголовок формы -->
+                    <TextBlock Text="Регистрация" 
+                               FontSize="28" 
+                               FontWeight="SemiBold" 
+                               Foreground="#333333"
+                               Margin="0,0,0,30"/>
 
-        <!-- Текстовое поле для имени -->
-        <Grid HorizontalAlignment="Left" Margin="400,186,0,0" VerticalAlignment="Top" Width="120" Height="23">
-            <TextBox x:Name="FirstName_txt" TextWrapping="Wrap" Margin="0,10,0,-10"/>
-            <TextBlock Text="Имя" Foreground="DarkGray" IsHitTestVisible="False" Margin="0,-13,0,13">
-                <TextBlock.Style>
-                    <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Visibility" Value="Visible"/>
-                        <Style.Triggers>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding Text, ElementName=FirstName_txt}" Value=""/>
-                                    <Condition Binding="{Binding IsFocused, ElementName=FirstName_txt}" Value="False"/>
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Visibility" Value="Visible"/>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-        </Grid>
+                    <!-- Поля ввода -->
+                    <StackPanel>
+                        <!-- Логин -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Логин*" 
+                                       FontSize="14" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#555555"
+                                       Margin="0,0,0,5"/>
+                            <TextBox x:Name="Username_txt" 
+                                     Height="45" 
+                                     FontSize="14" 
+                                     Padding="12"
+                                     BorderThickness="1" 
+                                     BorderBrush="#DDDDDD"
+                                     Background="#FAFAFA"
+                                     VerticalContentAlignment="Center">
+                                <TextBox.Style>
+                                    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                                        <Setter Property="BorderBrush" Value="#DDDDDD"/>
+                                        <Setter Property="BorderThickness" Value="1"/>
+                                        <Setter Property="Background" Value="#FAFAFA"/>
+                                        <Setter Property="Foreground" Value="#333333"/>
+                                        <Setter Property="Padding" Value="12"/>
+                                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="TextBox">
+                                                    <Border x:Name="border" 
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="4">
+                                                        <ScrollViewer x:Name="PART_ContentHost" 
+                                                                      Margin="{TemplateBinding Padding}"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="border" Property="BorderBrush" Value="#4A90E2"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsFocused" Value="True">
+                                                            <Setter TargetName="border" Property="BorderBrush" Value="#357ABD"/>
+                                                            <Setter TargetName="border" Property="BorderThickness" Value="2"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </TextBox.Style>
+                            </TextBox>
+                            <TextBlock x:Name="UsernameError" 
+                                       Text="" 
+                                       Foreground="#FF3B30" 
+                                       FontSize="12" 
+                                       Margin="5,2,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
 
-        <!-- Текстовое поле для фамилии -->
-        <Grid HorizontalAlignment="Left" Margin="400,219,0,0" VerticalAlignment="Top" Width="120" Height="23">
-            <TextBox x:Name="LastName_txt" TextWrapping="Wrap" Margin="0,23,0,-23"/>
-            <TextBlock Text="Фамилия" Foreground="DarkGray" IsHitTestVisible="False">
-                <TextBlock.Style>
-                    <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Visibility" Value="Visible"/>
-                        <Style.Triggers>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding Text, ElementName=LastName_txt}" Value=""/>
-                                    <Condition Binding="{Binding IsFocused, ElementName=LastName_txt}" Value="False"/>
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Visibility" Value="Visible"/>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-        </Grid>
+                        <!-- Email -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Email*" 
+                                       FontSize="14" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#555555"
+                                       Margin="0,0,0,5"/>
+                            <TextBox x:Name="Email_txt" 
+                                     Height="45" 
+                                     FontSize="14" 
+                                     Padding="12"
+                                     BorderThickness="1" 
+                                     BorderBrush="#DDDDDD"
+                                     Background="#FAFAFA"
+                                     VerticalContentAlignment="Center"/>
+                            <TextBlock x:Name="EmailError" 
+                                       Text="" 
+                                       Foreground="#FF3B30" 
+                                       FontSize="12" 
+                                       Margin="5,2,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
 
-        <!-- Текстовое поле для телефона -->
-        <Grid HorizontalAlignment="Left" Margin="400,255,0,0" VerticalAlignment="Top" Width="120" Height="23">
-            <TextBox x:Name="phone_txt" TextWrapping="Wrap" Margin="1,28,-1,-28"/>
-            <TextBlock Text="Телефон" Foreground="DarkGray" IsHitTestVisible="False" Margin="0,12,0,-11">
-                <TextBlock.Style>
-                    <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Visibility" Value="Visible"/>
-                        <Style.Triggers>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding Text, ElementName=phone_txt}" Value=""/>
-                                    <Condition Binding="{Binding IsFocused, ElementName=phone_txt}" Value="False"/>
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Visibility" Value="Visible"/>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-        </Grid>
+                        <!-- Имя и Фамилия в одной строке -->
+                        <Grid Margin="0,0,0,20">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="10"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
 
-        <!-- Поле для пароля (PasswordBox) -->
-        <Grid HorizontalAlignment="Left" Margin="400,330,0,0" VerticalAlignment="Top" Width="120" Height="23">
-            <PasswordBox x:Name="Password_box"/>
-            <TextBlock Text="Введите пароль" Foreground="DarkGray" IsHitTestVisible="False" Margin="0,-23,0,23">
-                <TextBlock.Style>
-                    <Style TargetType="{x:Type TextBlock}">
-                        <Setter Property="Visibility" Value="Visible"/>
-                        <Style.Triggers>
-                            <MultiDataTrigger>
-                                <MultiDataTrigger.Conditions>
-                                    <Condition Binding="{Binding Password, ElementName=Password_box}" Value=""/>
-                                    <Condition Binding="{Binding IsFocused, ElementName=Password_box}" Value="False"/>
-                                </MultiDataTrigger.Conditions>
-                                <Setter Property="Visibility" Value="Visible"/>
-                            </MultiDataTrigger>
-                        </Style.Triggers>
-                    </Style>
-                </TextBlock.Style>
-            </TextBlock>
-        </Grid>
+                            <!-- Имя -->
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Имя*" 
+                                           FontSize="14" 
+                                           FontWeight="SemiBold" 
+                                           Foreground="#555555"
+                                           Margin="0,0,0,5"/>
+                                <TextBox x:Name="FirstName_txt" 
+                                         Height="45" 
+                                         FontSize="14" 
+                                         Padding="12"
+                                         BorderThickness="1" 
+                                         BorderBrush="#DDDDDD"
+                                         Background="#FAFAFA"
+                                         VerticalContentAlignment="Center"/>
+                                <TextBlock x:Name="FirstNameError" 
+                                           Text="" 
+                                           Foreground="#FF3B30" 
+                                           FontSize="12" 
+                                           Margin="5,2,0,0"
+                                           Visibility="Collapsed"/>
+                            </StackPanel>
 
-        <!-- Кнопка регистрации -->
-        <Button x:Name="RegisterButton" 
-                Content="Зарегистрироваться" 
-                HorizontalAlignment="Left" 
-                Margin="400,362,0,0" 
-                VerticalAlignment="Top" 
-                Width="120"
-                Click="RegisterButton_Click"/>
+                            <!-- Отступ -->
+                            <StackPanel Grid.Column="1"/>
 
-        <!-- Вы можете удалить старый TextBox "Password", так как используете PasswordBox -->
-        <TextBox x:Name="Password" HorizontalAlignment="Left" Margin="400,277,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="120" Visibility="Hidden"/>
+                            <!-- Фамилия -->
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Фамилия*" 
+                                           FontSize="14" 
+                                           FontWeight="SemiBold" 
+                                           Foreground="#555555"
+                                           Margin="0,0,0,5"/>
+                                <TextBox x:Name="LastName_txt" 
+                                         Height="45" 
+                                         FontSize="14" 
+                                         Padding="12"
+                                         BorderThickness="1" 
+                                         BorderBrush="#DDDDDD"
+                                         Background="#FAFAFA"
+                                         VerticalContentAlignment="Center"/>
+                                <TextBlock x:Name="LastNameError" 
+                                           Text="" 
+                                           Foreground="#FF3B30" 
+                                           FontSize="12" 
+                                           Margin="5,2,0,0"
+                                           Visibility="Collapsed"/>
+                            </StackPanel>
+                        </Grid>
 
+                        <!-- Телефон -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Телефон" 
+                                       FontSize="14" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#555555"
+                                       Margin="0,0,0,5"/>
+                            <TextBox x:Name="phone_txt" 
+                                     Height="45" 
+                                     FontSize="14" 
+                                     Padding="12"
+                                     BorderThickness="1" 
+                                     BorderBrush="#DDDDDD"
+                                     Background="#FAFAFA"
+                                     VerticalContentAlignment="Center"/>
+                            <TextBlock x:Name="PhoneError" 
+                                       Text="" 
+                                       Foreground="#FF3B30" 
+                                       FontSize="12" 
+                                       Margin="5,2,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <!-- Пароль -->
+                        <StackPanel Margin="0,0,0,20">
+                            <TextBlock Text="Пароль*" 
+                                       FontSize="14" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#555555"
+                                       Margin="0,0,0,5"/>
+                            <PasswordBox x:Name="Password_box" 
+                                         Height="45" 
+                                         FontSize="14" 
+                                         Padding="12"
+                                         BorderThickness="1" 
+                                         BorderBrush="#DDDDDD"
+                                         Background="#FAFAFA"
+                                         VerticalContentAlignment="Center">
+                                <PasswordBox.Style>
+                                    <Style TargetType="PasswordBox" BasedOn="{StaticResource {x:Type PasswordBox}}">
+                                        <Setter Property="BorderBrush" Value="#DDDDDD"/>
+                                        <Setter Property="BorderThickness" Value="1"/>
+                                        <Setter Property="Background" Value="#FAFAFA"/>
+                                        <Setter Property="Padding" Value="12"/>
+                                        <Setter Property="VerticalContentAlignment" Value="Center"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="PasswordBox">
+                                                    <Border x:Name="border" 
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="4">
+                                                        <ScrollViewer x:Name="PART_ContentHost" 
+                                                                      Margin="{TemplateBinding Padding}"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="border" Property="BorderBrush" Value="#4A90E2"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsFocused" Value="True">
+                                                            <Setter TargetName="border" Property="BorderBrush" Value="#357ABD"/>
+                                                            <Setter TargetName="border" Property="BorderThickness" Value="2"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </PasswordBox.Style>
+                            </PasswordBox>
+                            <TextBlock x:Name="PasswordError" 
+                                       Text="" 
+                                       Foreground="#FF3B30" 
+                                       FontSize="12" 
+                                       Margin="5,2,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <!-- Подтверждение пароля -->
+                        <StackPanel Margin="0,0,0,30">
+                            <TextBlock Text="Подтверждение пароля*" 
+                                       FontSize="14" 
+                                       FontWeight="SemiBold" 
+                                       Foreground="#555555"
+                                       Margin="0,0,0,5"/>
+                            <PasswordBox x:Name="ConfirmPassword_box" 
+                                         Height="45" 
+                                         FontSize="14" 
+                                         Padding="12"
+                                         BorderThickness="1" 
+                                         BorderBrush="#DDDDDD"
+                                         Background="#FAFAFA"
+                                         VerticalContentAlignment="Center"/>
+                            <TextBlock x:Name="ConfirmPasswordError" 
+                                       Text="" 
+                                       Foreground="#FF3B30" 
+                                       FontSize="12" 
+                                       Margin="5,2,0,0"
+                                       Visibility="Collapsed"/>
+                        </StackPanel>
+
+                        <!-- Чекбокс согласия -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,30">
+                            <CheckBox x:Name="TermsCheckBox" 
+                                      VerticalAlignment="Center" 
+                                      Margin="0,0,10,0"/>
+                            <TextBlock Text="Я принимаю условия пользовательского соглашения" 
+                                       FontSize="14" 
+                                       Foreground="#555555"
+                                       VerticalAlignment="Center"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <TextBlock x:Name="TermsError" 
+                                   Text="Необходимо принять условия" 
+                                   Foreground="#FF3B30" 
+                                   FontSize="12" 
+                                   Margin="5,2,0,0"
+                                   Visibility="Collapsed"/>
+
+                        <!-- Кнопка регистрации -->
+                        <Button x:Name="RegisterButton" 
+                                Content="Создать аккаунт" 
+                                Height="50" 
+                                Background="#4A90E2" 
+                                Foreground="White" 
+                                FontSize="16" 
+                                FontWeight="SemiBold"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="RegisterButton_Click"
+                                Margin="0,0,0,20">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border" 
+                                                        Background="{TemplateBinding Background}"
+                                                        CornerRadius="4">
+                                                    <ContentPresenter HorizontalAlignment="Center" 
+                                                                      VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="#357ABD"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsPressed" Value="True">
+                                                        <Setter TargetName="border" Property="Background" Value="#2C5B8F"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsEnabled" Value="False">
+                                                        <Setter TargetName="border" Property="Background" Value="#CCCCCC"/>
+                                                        <Setter Property="Foreground" Value="#888888"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+
+                        <!-- Разделитель -->
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                            <Border Height="1" Background="#EEEEEE" VerticalAlignment="Center"/>
+                            <TextBlock Text="или" 
+                                       Foreground="#888888" 
+                                       FontSize="14" 
+                                       Margin="10,0"/>
+                            <Border Height="1" Background="#EEEEEE" VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <!-- Ссылка на вход -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <TextBlock Text="Уже есть аккаунт? " 
+                                       Foreground="#666666" 
+                                       FontSize="14"/>
+                            <TextBlock x:Name="LoginLink" 
+                                       Text="Войти" 
+                                       Foreground="#4A90E2" 
+                                       FontSize="14" 
+                                       FontWeight="SemiBold"
+                                       Cursor="Hand"
+                                       MouseLeftButtonDown="LoginLink_MouseLeftButtonDown">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="TextDecorations" Value="None"/>
+                                        <Style.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter Property="TextDecorations" Value="Underline"/>
+                                                <Setter Property="Foreground" Value="#357ABD"/>
+                                            </Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
     </Grid>
 </Page>

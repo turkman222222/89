@@ -1,4 +1,5 @@
-﻿<Window x:Class="WpfApp2.MainWindow"
+﻿<!-- Убедитесь, что первая строка содержит x:Class="WpfApp2.MainWindow" -->
+<Window x:Class="WpfApp2.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,8 +9,8 @@
         Height="768" Width="1024"
         WindowStartupLocation="CenterScreen">
 
-    <Grid>
+    <Grid x:Name="MainFrame1">
         <!-- Frame для навигации между страницами -->
-        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Margin="831,78,-831,-78"/>
     </Grid>
 </Window>

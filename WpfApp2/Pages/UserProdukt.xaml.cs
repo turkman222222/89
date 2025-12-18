@@ -307,7 +307,7 @@ namespace WpfApp2.Pages
             {
                 string categoryName = product.Categories?.CategoryName ?? "Не указана";
                 string manufacturerName = product.Manufacturers?.ManufacturerName ?? "Не указан";
-                string colorName = product.Colors?.ColorName ?? product.Color ?? "Не указан"; // Исправлено
+                 // Исправлено
                 string countryName = product.Manufacturers?.Countries?.CountryName ?? "Не указана";
 
                 MessageBox.Show(
@@ -316,7 +316,7 @@ namespace WpfApp2.Pages
                     $"Категория: {categoryName}\n" +
                     $"Производитель: {manufacturerName}\n" +
                     $"Страна: {countryName}\n" + // ДОБАВЛЕНО
-                    $"Цвет: {colorName}\n" +
+                  
                     $"Размер: {product.Size}\n" +
                     $"В наличии: {product.StockQuantity} шт.\n\n" +
                     $"Описание: {product.Description}",

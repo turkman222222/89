@@ -5,121 +5,527 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:WpfApp2.Pages"
       mc:Ignorable="d" 
-      d:DesignHeight="450" d:DesignWidth="800"
-      Title="Mainpage"
+      d:DesignHeight="600" d:DesignWidth="800"
+      Title="Главная страница"
       Background="White">
 
     <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="300"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
+        <!-- Верхняя панель с логотипом -->
+        <Border Grid.Row="0" 
+                Background="White"
+                BorderBrush="#E0E0E0" 
+                BorderThickness="0,0,0,1"
+                Height="70">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
 
-        <!-- Панель входа -->
-        <Border Grid.Row="1" Grid.Column="1" Grid.RowSpan="5"
-                Background="#FFF5F5F5" 
-                BorderBrush="#FFE0E0E0" 
-                BorderThickness="1"
-                CornerRadius="10"
-                Padding="20">
+                <!-- Логотип -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="20,0,0,0">
+                    <!-- Графический логотип -->
+                    <Grid Width="40" Height="40" Margin="0,0,10,0">
+                        <!-- Круглая основа -->
+                        <Ellipse Fill="#4A90E2"/>
 
-            <StackPanel>
-                <!-- Заголовок -->
-                <TextBlock Text="Авторизация" 
-                           FontSize="24" 
-                           FontWeight="Bold" 
-                           HorizontalAlignment="Center"
-                           Margin="0,0,0,20"/>
+                        <!-- Игла -->
+                        <Path Data="M20,10 L20,30 L17,27 L20,30 L23,27" 
+                              Stroke="White" StrokeThickness="2"/>
 
-                <!-- Логин -->
-                <TextBlock Text="Логин:" 
-                           FontWeight="Bold"
-                           Margin="0,0,0,5"/>
-                <TextBox x:Name="login" 
-                         Height="35" 
-                         Padding="5"
-                         VerticalContentAlignment="Center"
-                         FontSize="14"/>
+                        <!-- Ушко иглы -->
+                        <Ellipse Width="6" Height="4" Fill="White" 
+                                 HorizontalAlignment="Center" VerticalAlignment="Top" 
+                                 Margin="0,8,0,0"/>
+                    </Grid>
 
-                <!-- Пароль -->
-                <TextBlock Text="Пароль:" 
-                           FontWeight="Bold"
-                           Margin="0,10,0,5"/>
-                <PasswordBox x:Name="password" 
-                             Height="35" 
-                             Padding="5"
-                             VerticalContentAlignment="Center"
-                             FontSize="14"/>
+                    <!-- Название -->
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="SEWING" 
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   Foreground="#2C3E50"/>
+                        <TextBlock Text="PROFESSIONAL" 
+                                   FontSize="11" 
+                                   Foreground="#4A90E2" 
+                                   FontWeight="SemiBold"/>
+                    </StackPanel>
+                </StackPanel>
 
-                <!-- Кнопка входа -->
-                <Button x:Name="enter_btn" 
-                        Content="Войти" 
-                        Height="40"
-                        Margin="0,20,0,10"
-                        Background="#FF3498DB"
-                        Foreground="White"
-                        FontSize="16"
-                        FontWeight="Bold"
-                        Click="Button_Click"/>
-
-                <!-- Кнопка входа как гость -->
-                <Button Content="Войти как гость" 
-                        Height="35"
-                        Margin="0,0,0,10"
-                        Background="Transparent"
-                        Foreground="#FF3498DB"
-                        BorderBrush="#FF3498DB"
-                        BorderThickness="1"
-                        Click="GuestButton_Click"/>
-
-                <!-- Кнопка регистрации -->
-                <Button x:Name="reg_btn" 
-                        Content="Регистрация" 
-                        Height="35"
-                        Background="Transparent"
-                        Foreground="#FF7F8C8D"
-                        BorderBrush="#FF7F8C8D"
-                        BorderThickness="1"
-                        Click="reg_btn_Click"/>
-
-                <!-- Подсказка -->
-                <TextBlock Text="Для входа как гость введите 'гость' в поле логина" 
-                           FontSize="11" 
-                           Foreground="Gray"
-                           TextWrapping="Wrap"
-                           Margin="0,10,0,0"
-                           HorizontalAlignment="Center"/>
-            </StackPanel>
-
+                <!-- Навигация (можно добавить позже) -->
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            HorizontalAlignment="Right" 
+                            Margin="0,0,20,0">
+                    <!-- Здесь можно добавить элементы навигации -->
+                </StackPanel>
+            </Grid>
         </Border>
 
-        <!-- Логотип или приветствие -->
-        <TextBlock Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3"
-                   Text="Добро пожаловать в магазин швейных изделий"
-                   FontSize="18"
-                   FontWeight="SemiBold"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   Margin="0,0,0,30"/>
+        <!-- Основное содержимое -->
+        <Grid Grid.Row="1" Background="#F8F9FA">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="400"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <!-- Информация о системе -->
-        <TextBlock Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="3"
-                   Text="Система управления товарами © 2024"
-                   FontSize="11"
-                   Foreground="Gray"
-                   HorizontalAlignment="Center"
-                   VerticalAlignment="Center"
-                   Margin="0,10,0,10"/>
+            <!-- Левая информационная панель -->
+            <Border Grid.Column="0" 
+                    Background="#4A90E2"
+                    Margin="20,20,10,20">
+               
+                    
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+                    <StackPanel>
+                        <!-- Заголовок -->
+                        <TextBlock Text="Добро пожаловать!" 
+                                   Foreground="White" 
+                                   FontSize="24" 
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,20"/>
+
+                        <!-- Иконка -->
+                        <Viewbox Width="100" Height="100" Margin="0,0,0,20" HorizontalAlignment="Center">
+                            <Canvas Width="100" Height="100">
+                                <!-- Большая игла -->
+                                <Path Data="M50,15 L50,85 L45,80 L50,85 L55,80" 
+                                      Stroke="White" StrokeThickness="5" StrokeLineJoin="Round"/>
+
+                                <!-- Декоративная нить -->
+                                <Path Data="M50,15 C60,10 65,25 40,45 C35,50 45,60 50,55" 
+                                      Stroke="#FFD700" StrokeThickness="3" StrokeDashArray="2,2"/>
+
+                                <!-- Ушко -->
+                                <Ellipse Width="10" Height="6" Fill="White" Canvas.Left="45" Canvas.Top="12"/>
+                            </Canvas>
+                        </Viewbox>
+
+                        <!-- Преимущества -->
+                        <TextBlock Text="Наши преимущества:" 
+                                   Foreground="White" 
+                                   FontSize="16" 
+                                   FontWeight="Bold"
+                                   Margin="0,0,0,15"/>
+
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Ellipse Width="10" Height="10" Fill="#4CD964" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Широкий ассортимент товаров" Foreground="White" FontSize="14" TextWrapping="Wrap"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Ellipse Width="10" Height="10" Fill="#4CD964" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Качественное оборудование" Foreground="White" FontSize="14" TextWrapping="Wrap"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Ellipse Width="10" Height="10" Fill="#4CD964" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Быстрая доставка" Foreground="White" FontSize="14" TextWrapping="Wrap"/>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Ellipse Width="10" Height="10" Fill="#4CD964" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Профессиональная поддержка" Foreground="White" FontSize="14" TextWrapping="Wrap"/>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Контактная информация -->
+                        <TextBlock Text="Контакты:" 
+                                   Foreground="White" 
+                                   FontSize="16" 
+                                   FontWeight="Bold"
+                                   Margin="0,20,0,10"/>
+
+                        <StackPanel>
+                            <TextBlock Text="Телефон: +7 (999) 123-45-67" 
+                                       Foreground="White" 
+                                       FontSize="14"
+                                       Margin="0,0,0,5"/>
+                            <TextBlock Text="Email: info@sewing-shop.ru" 
+                                       Foreground="White" 
+                                       FontSize="14"
+                                       Margin="0,0,0,5"/>
+                            <TextBlock Text="Адрес: г. Москва, ул. Швейная, д. 10" 
+                                       Foreground="White" 
+                                       FontSize="14"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Центральная панель входа -->
+            <Border Grid.Column="1" 
+                    Background="White" 
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Margin="10,20,10,20"
+                    VerticalAlignment="Center">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Логотип над формой -->
+                    <StackPanel Grid.Row="0" 
+                                HorizontalAlignment="Center" 
+                                Margin="0,30,0,0">
+                        <Viewbox Width="80" Height="80">
+                            <Canvas Width="80" Height="80">
+                                <!-- Основа логотипа -->
+                                <Ellipse Width="80" Height="80" Fill="#4A90E2"/>
+
+                                <!-- Стилизованная игла -->
+                                <Path Data="M40,20 L40,60 L35,55 L40,60 L45,55" 
+                                      Stroke="White" StrokeThickness="3"/>
+
+                                <!-- Нитка -->
+                                <Path Data="M40,20 C45,18 48,25 32,35 C30,37 35,42 40,40" 
+                                      Stroke="#FFD700" StrokeThickness="2" StrokeDashArray="1.5,1.5"/>
+
+                                <!-- Ушко -->
+                                <Ellipse Width="8" Height="5" Fill="White" Canvas.Left="36" Canvas.Top="18"/>
+                            </Canvas>
+                        </Viewbox>
+
+                        <TextBlock Text="Sewing Pro" 
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   Foreground="#4A90E2"
+                                   Margin="0,10,0,0"/>
+                        <TextBlock Text="Вход в систему" 
+                                   FontSize="12" 
+                                   Foreground="#7F8C8D"
+                                   Margin="0,5,0,20"/>
+                    </StackPanel>
+
+                    <!-- Форма входа -->
+                    <StackPanel Grid.Row="1" 
+                                Margin="40,0,40,40">
+                        <!-- Логин -->
+                        <TextBlock Text="Логин" 
+                                   FontSize="14" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#333333"
+                                   Margin="0,0,0,5"/>
+                        <TextBox x:Name="login" 
+                                 Height="40" 
+                                 Padding="10"
+                                 VerticalContentAlignment="Center"
+                                 FontSize="14"
+                                 BorderThickness="1"
+                                 BorderBrush="#DDDDDD">
+                            <TextBox.Style>
+                                <Style TargetType="TextBox">
+                                    <Setter Property="Background" Value="#FAFAFA"/>
+                                    <Setter Property="Foreground" Value="#333333"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsFocused" Value="True">
+                                            <Setter Property="BorderBrush" Value="#4A90E2"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBox.Style>
+                        </TextBox>
+
+                        <!-- Пароль -->
+                        <TextBlock Text="Пароль" 
+                                   FontSize="14" 
+                                   FontWeight="SemiBold" 
+                                   Foreground="#333333"
+                                   Margin="0,15,0,5"/>
+                        <PasswordBox x:Name="password" 
+                                     Height="40" 
+                                     Padding="10"
+                                     VerticalContentAlignment="Center"
+                                     FontSize="14"
+                                     BorderThickness="1"
+                                     BorderBrush="#DDDDDD">
+                            <PasswordBox.Style>
+                                <Style TargetType="PasswordBox">
+                                    <Setter Property="Background" Value="#FAFAFA"/>
+                                    <Setter Property="Foreground" Value="#333333"/>
+                                    <Style.Triggers>
+                                        <Trigger Property="IsFocused" Value="True">
+                                            <Setter Property="BorderBrush" Value="#4A90E2"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </PasswordBox.Style>
+                        </PasswordBox>
+
+                        <!-- Сообщение об ошибке -->
+                        <Border x:Name="errorBorder"
+                                Background="#FFEBEE"
+                                BorderBrush="#F44336"
+                                BorderThickness="1"
+                                CornerRadius="4"
+                                Margin="0,15,0,0"
+                                Padding="10"
+                                Visibility="Collapsed">
+                            <TextBlock x:Name="errorText"
+                                       Text=""
+                                       Foreground="#D32F2F"
+                                       FontSize="12"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+
+                        <!-- Кнопки -->
+                        <StackPanel Margin="0,20,0,0">
+                            <!-- Кнопка входа -->
+                            <Button x:Name="enter_btn" 
+                                    Content="ВОЙТИ" 
+                                    Height="45"
+                                    Background="#4A90E2"
+                                    Foreground="White"
+                                    FontSize="14"
+                                    FontWeight="Bold"
+                                    BorderThickness="0"
+                                    Cursor="Hand"
+                                    Click="Button_Click">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="border" 
+                                                            Background="{TemplateBinding Background}"
+                                                            CornerRadius="4">
+                                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                                          VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="border" Property="Background" Value="#357ABD"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsPressed" Value="True">
+                                                            <Setter TargetName="border" Property="Background" Value="#2C5B8F"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+
+                            <!-- Кнопка гостя -->
+                            <Button x:Name="guestButton" 
+                                    Content="Войти как гость" 
+                                    Height="40"
+                                    Margin="0,10,0,0"
+                                    Background="Transparent"
+                                    Foreground="#4A90E2"
+                                    BorderBrush="#4A90E2"
+                                    BorderThickness="1"
+                                    FontSize="13"
+                                    Cursor="Hand"
+                                    Click="GuestButton_Click">
+                                <Button.Style>
+                                    <Style TargetType="Button">
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="Button">
+                                                    <Border x:Name="border" 
+                                                            Background="{TemplateBinding Background}"
+                                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                                            CornerRadius="4">
+                                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                                          VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="border" Property="Background" Value="#E3F2FD"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+
+                            <!-- Регистрация -->
+                            <StackPanel Orientation="Horizontal" 
+                                        HorizontalAlignment="Center" 
+                                        Margin="0,15,0,0">
+                                <TextBlock Text="Нет аккаунта? " 
+                                           FontSize="13" 
+                                           Foreground="#7F8C8D"/>
+                                <Button x:Name="reg_btn" 
+                                        Content="Зарегистрироваться" 
+                                        Background="Transparent"
+                                        Foreground="#4A90E2"
+                                        BorderThickness="0"
+                                        FontSize="13"
+                                        FontWeight="SemiBold"
+                                        Cursor="Hand"
+                                        Padding="5,0"
+                                        Click="reg_btn_Click">
+                                    <Button.Style>
+                                        <Style TargetType="Button">
+                                            <Setter Property="Template">
+                                                <Setter.Value>
+                                                    <ControlTemplate TargetType="Button">
+                                                        <TextBlock Text="{TemplateBinding Content}" 
+                                                                   Foreground="{TemplateBinding Foreground}"
+                                                                   FontWeight="{TemplateBinding FontWeight}">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="TextDecorations" Value="None"/>
+                                                                    <Style.Triggers>
+                                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                                            <Setter Property="TextDecorations" Value="Underline"/>
+                                                                            <Setter Property="Foreground" Value="#357ABD"/>
+                                                                        </Trigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                    </ControlTemplate>
+                                                </Setter.Value>
+                                            </Setter>
+                                        </Style>
+                                    </Button.Style>
+                                </Button>
+                            </StackPanel>
+                        </StackPanel>
+
+                        <!-- Подсказка -->
+                        <TextBlock Text="Для входа как гость оставьте поля пустыми" 
+                                   FontSize="11" 
+                                   Foreground="#95A5A6"
+                                   TextWrapping="Wrap"
+                                   Margin="0,15,0,0"
+                                   HorizontalAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Правая информационная панель -->
+            <Border Grid.Column="2" 
+                    Background="White"
+                    BorderBrush="#E0E0E0" 
+                    BorderThickness="1"
+                    Margin="10,20,20,20">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="20">
+                    <StackPanel>
+                        <!-- Заголовок -->
+                        <TextBlock Text="О магазине" 
+                                   FontSize="18" 
+                                   FontWeight="Bold" 
+                                   Foreground="#2C3E50"
+                                   Margin="0,0,0,15"/>
+
+                        <!-- Описание -->
+                        <TextBlock Text="Мы специализируемся на продаже профессионального швейного оборудования и аксессуаров уже более 10 лет." 
+                                   FontSize="14" 
+                                   Foreground="#333333"
+                                   TextWrapping="Wrap"
+                                   Margin="0,0,0,15"/>
+
+                        <!-- Изображение товара -->
+                        <Border Height="150" 
+                                Background="#F5F5F5" 
+                                CornerRadius="8"
+                                Margin="0,0,0,15">
+                            <Viewbox>
+                                <Canvas Width="100" Height="100">
+                                    <!-- Швейная машина -->
+                                    <Rectangle Width="80" Height="50" Fill="#E0E0E0" Canvas.Left="10" Canvas.Top="25" RadiusX="5" RadiusY="5"/>
+                                    <Ellipse Width="20" Height="20" Fill="#4A90E2" Canvas.Left="40" Canvas.Top="15"/>
+                                    <Path Data="M30,35 L70,35" Stroke="#333333" StrokeThickness="2"/>
+                                    <Path Data="M50,20 L50,30" Stroke="#333333" StrokeThickness="1"/>
+                                </Canvas>
+                            </Viewbox>
+                        </Border>
+
+                        <!-- Категории товаров -->
+                        <TextBlock Text="Категории товаров:" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#2C3E50"
+                                   Margin="0,0,0,10"/>
+
+                        <StackPanel>
+                            <TextBlock Text="• Швейные машины" FontSize="14" Foreground="#333333" Margin="0,0,0,5"/>
+                            <TextBlock Text="• Оверлоки" FontSize="14" Foreground="#333333" Margin="0,0,0,5"/>
+                            <TextBlock Text="• Вышивальные машины" FontSize="14" Foreground="#333333" Margin="0,0,0,5"/>
+                            <TextBlock Text="• Швейная фурнитура" FontSize="14" Foreground="#333333" Margin="0,0,0,5"/>
+                            <TextBlock Text="• Нитки и ткани" FontSize="14" Foreground="#333333" Margin="0,0,0,5"/>
+                        </StackPanel>
+
+                        <!-- Часы работы -->
+                        <TextBlock Text="Часы работы:" 
+                                   FontSize="16" 
+                                   FontWeight="Bold" 
+                                   Foreground="#2C3E50"
+                                   Margin="0,20,0,10"/>
+
+                        <StackPanel>
+                            <TextBlock Text="Пн-Пт: 9:00 - 20:00" FontSize="14" Foreground="#333333" Margin="0,0,0,5"/>
+                            <TextBlock Text="Сб: 10:00 - 18:00" FontSize="14" Foreground="#333333" Margin="0,0,0,5"/>
+                            <TextBlock Text="Вс: 10:00 - 16:00" FontSize="14" Foreground="#333333"/>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+
+        <!-- Футер -->
+        <Border Grid.Row="2" 
+                Background="#2C3E50" 
+                Padding="20,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Логотип в футере -->
+                <StackPanel Grid.Column="0" 
+                            Orientation="Horizontal" 
+                            VerticalAlignment="Center">
+                    <Border Width="24" 
+                            Height="24" 
+                            CornerRadius="12" 
+                            Background="#4A90E2" 
+                            Margin="0,0,10,0">
+                        <Path Data="M12,6 L12,18 L9,15 L12,18 L15,15" 
+                              Stroke="White" StrokeThickness="1.5" Stretch="Uniform" Margin="6"/>
+                    </Border>
+                    <TextBlock Text="Sewing Pro" 
+                               Foreground="White" 
+                               FontSize="14" 
+                               FontWeight="Bold"/>
+                </StackPanel>
+
+                <!-- Копирайт -->
+                <TextBlock Grid.Column="1" 
+                           Text="© 2024 Швейный магазин. Все права защищены." 
+                           Foreground="#95A5A6" 
+                           FontSize="12"
+                           VerticalAlignment="Center"/>
+
+                <!-- Версия -->
+                <TextBlock Grid.Column="2" 
+                           Text="Версия 1.0.0" 
+                           Foreground="#95A5A6" 
+                           FontSize="11"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
     </Grid>
 </Page>

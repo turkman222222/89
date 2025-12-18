@@ -13,10 +13,10 @@ namespace WpfApp2.ApplicatinData
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class sewingEntities3 : DbContext
+    public partial class sewingEntities4 : DbContext
     {
-        public sewingEntities3()
-            : base("name=sewingEntities3")
+        public sewingEntities4()
+            : base("name=sewingEntities4")
         {
         }
     
@@ -36,7 +36,6 @@ namespace WpfApp2.ApplicatinData
         public virtual DbSet<Products> Products { get; set; }
         public virtual DbSet<Roles> Roles { get; set; }
         public virtual DbSet<Suppliers> Suppliers { get; set; }
-        public virtual DbSet<sysdiagrams> sysdiagrams { get; set; }
         public virtual DbSet<Users> Users { get; set; }
     }
 }

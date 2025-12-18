@@ -41,7 +41,7 @@ namespace WpfApp2.Pages
                     SupplierID = product.SupplierID,
                     Price = product.Price,
                     OldPrice = product.OldPrice,
-                    Color = product.Color,
+                    ColorID = product.ColorID,
                     Size = product.Size,
                     StockQuantity = product.StockQuantity,
                     ImagePath = product.ImagePath
@@ -171,7 +171,7 @@ namespace WpfApp2.Pages
                         productInDb.SupplierID = _currentProduct.SupplierID;
                         productInDb.Price = _currentProduct.Price;
                         productInDb.OldPrice = _currentProduct.OldPrice;
-                        productInDb.Color = _currentProduct.Color;
+                        productInDb.ColorID = _currentProduct.ColorID;
                         productInDb.Size = _currentProduct.Size;
                         productInDb.StockQuantity = _currentProduct.StockQuantity;
                         productInDb.ImagePath = _currentProduct.ImagePath;

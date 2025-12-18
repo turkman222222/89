@@ -178,7 +178,7 @@
                         <!-- Изображение -->
                         <Border Grid.Column="0" BorderBrush="#FFE0E0E0" BorderThickness="1" 
                                 Background="White" Margin="5">
-                            <Image Source="{Binding ImagePath, Converter={StaticResource ImagePathConverter}}" 
+                            <Image Source="{Binding ImagePath}" 
                                    Width="100" Height="100" 
                                    Stretch="Uniform"/>
                         </Border>

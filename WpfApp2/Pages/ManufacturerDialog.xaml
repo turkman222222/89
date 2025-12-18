@@ -3,15 +3,58 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:WpfApp2.Dialogs"
         mc:Ignorable="d"
-        Title="Производитель" 
-        Height="280" Width="450"
+        Title="{Binding WindowTitle}"
+        Height="300"
+        Width="400"
         WindowStartupLocation="CenterOwner"
-        ResizeMode="NoResize">
+        ResizeMode="NoResize"
+        Background="#F5F5F5">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#4A90E2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#4A90E2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style TargetType="Button">
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+    </Window.Resources>
 
     <Grid Margin="15">
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
@@ -21,41 +64,177 @@
         </Grid.RowDefinitions>
 
         <!-- Заголовок -->
-        <TextBlock Grid.Row="0" Text="{Binding WindowTitle}" 
-                   FontSize="16" FontWeight="Bold" Margin="0,0,0,15"/>
+        <TextBlock Grid.Row="0" 
+                   Text="{Binding WindowTitle}" 
+                   FontSize="18" 
+                   FontWeight="Bold" 
+                   Foreground="#333333"
+                   Margin="0,0,0,20"
+                   HorizontalAlignment="Center"/>
 
         <!-- Название производителя -->
-        <TextBlock Grid.Row="1" Text="Название производителя:" 
-                   FontWeight="Bold" Margin="0,0,0,5"/>
-        <TextBox Grid.Row="1" x:Name="txtManufacturerName" 
-                 Text="{Binding ManufacturerName, UpdateSourceTrigger=PropertyChanged}"
-                 Height="30" Margin="0,25,0,10" FontSize="14"/>
+        <Grid Grid.Row="1" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" 
+                       Text="Название:" 
+                       Width="100"/>
+
+            <TextBox Grid.Column="1" 
+                     x:Name="txtManufacturerName"
+                     Text="{Binding ManufacturerName, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                     MaxLength="100"
+                     KeyDown="txtManufacturerName_KeyDown"/>
+        </Grid>
 
         <!-- Страна -->
-        <TextBlock Grid.Row="2" Text="Страна:" 
-                   FontWeight="Bold" Margin="0,0,0,5"/>
-        <ComboBox Grid.Row="2" x:Name="cbCountry" 
-                  ItemsSource="{Binding CountriesList}"
-                  SelectedValue="{Binding SelectedCountryId}"
-                  DisplayMemberPath="CountryName"
-                  SelectedValuePath="CountryID"
-                  Height="30" Margin="0,25,0,10" FontSize="14"/>
+        <Grid Grid.Row="2" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-        <!-- Ошибки -->
-        <Border Grid.Row="3" x:Name="errorBorder" 
-                Background="#FFFFE0E0" BorderBrush="#FFFF0000" 
-                BorderThickness="1" Margin="0,0,0,15" Padding="10"
+            <TextBlock Grid.Column="0" 
+                       Text="Страна:" 
+                       Width="100"/>
+
+            <ComboBox Grid.Column="1" 
+                      x:Name="cbCountry"
+                      ItemsSource="{Binding CountriesList}"
+                      SelectedItem="{Binding SelectedCountry, Mode=TwoWay}"
+                      DisplayMemberPath="CountryName"
+                      SelectedValuePath="CountryID"
+                      SelectionChanged="cbCountry_SelectionChanged"
+                      KeyDown="cbCountry_KeyDown"/>
+        </Grid>
+
+        <!-- Код страны (опционально, можно показать) -->
+        <Grid Grid.Row="3" Margin="0,0,0,15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <TextBlock Grid.Column="0" 
+                       Text="Код страны:" 
+                       Width="100"/>
+
+            <TextBlock Grid.Column="1" 
+                       Text="{Binding SelectedCountry.CountryCode, FallbackValue='Не выбрано'}"
+                       Foreground="#666666"
+                       FontStyle="Italic"/>
+        </Grid>
+
+        <!-- Сообщение об ошибке -->
+        <Border Grid.Row="4" 
+                x:Name="errorBorder" 
+                Background="#FFEBEE" 
+                BorderBrush="#F44336" 
+                BorderThickness="1" 
+                CornerRadius="4"
+                Margin="0,0,0,15"
                 Visibility="Collapsed">
-            <TextBlock x:Name="txtError" TextWrapping="Wrap"/>
+            <TextBlock x:Name="txtError" 
+                       Text="Ошибка" 
+                       Foreground="#D32F2F" 
+                       Margin="10,8" 
+                       TextWrapping="Wrap"/>
+        </Border>
+
+        <!-- Информация о выбранной стране (если выбрана) -->
+        <Border Grid.Row="5" 
+                Background="#E8F5E9" 
+                BorderBrush="#4CAF50" 
+                BorderThickness="1" 
+                CornerRadius="4"
+                Margin="0,0,0,15"
+                >
+            <StackPanel Margin="10">
+                <TextBlock Text="Выбранная страна:" 
+                           FontWeight="Bold" 
+                           Foreground="#2E7D32"
+                           Margin="0,0,0,5"/>
+                <TextBlock Text="{Binding SelectedCountry.CountryName, FallbackValue=''}" 
+                           Foreground="#2E7D32"/>
+            </StackPanel>
         </Border>
 
         <!-- Кнопки -->
-        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button x:Name="btnSave" Content="Сохранить" Width="100" Height="30"
-                    Click="btnSave_Click" Background="#FF27AE60" Foreground="White"
-                    Margin="0,0,10,0"/>
-            <Button x:Name="btnCancel" Content="Отмена" Width="100" Height="30"
-                    Click="btnCancel_Click"/>
+        <StackPanel Grid.Row="6" 
+                    Orientation="Horizontal" 
+                    HorizontalAlignment="Right">
+            <Button x:Name="btnCancel" 
+                    Content="Отмена" 
+                    Background="#F5F5F5" 
+                    BorderBrush="#CCCCCC"
+                    BorderThickness="1"
+                    Click="btnCancel_Click">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" 
+                                            Background="{TemplateBinding Background}"
+                                            BorderBrush="{TemplateBinding BorderBrush}"
+                                            BorderThickness="{TemplateBinding BorderThickness}"
+                                            CornerRadius="4">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                          VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="#E0E0E0"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="#BDBDBD"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
+
+            <Button x:Name="btnSave" 
+                    Content="Сохранить" 
+                    Background="#4A90E2" 
+                    Foreground="White"
+                    BorderThickness="0"
+                    Click="btnSave_Click">
+                <Button.Style>
+                    <Style TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="border" 
+                                            Background="{TemplateBinding Background}"
+                                            CornerRadius="4">
+                                        <ContentPresenter HorizontalAlignment="Center" 
+                                                          VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="#357ABD"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="border" Property="Background" Value="#2C5B8F"/>
+                                        </Trigger>
+                                        <Trigger Property="IsEnabled" Value="False">
+                                            <Setter TargetName="border" Property="Background" Value="#CCCCCC"/>
+                                            <Setter Property="Foreground" Value="#888888"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Button.Style>
+            </Button>
         </StackPanel>
     </Grid>
 </Window>

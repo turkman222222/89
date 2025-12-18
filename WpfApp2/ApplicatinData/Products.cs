@@ -28,19 +28,15 @@ namespace WpfApp2.ApplicatinData
         public Nullable<int> SupplierID { get; set; }
         public decimal Price { get; set; }
         public Nullable<decimal> OldPrice { get; set; }
-        public string Color { get; set; }
         public string Size { get; set; }
         public Nullable<int> StockQuantity { get; set; }
         public string ImagePath { get; set; }
-        public Nullable<int> ColorID { get; set; }
         public string CurrentPhoto
         {
-            get
-            {
-                if (String.IsNullOrEmpty(ImagePath) || String.IsNullOrEmpty(ImagePath))
+            get{
+                if (String.IsNullOrEmpty(ImagePath) || String.IsNullOrWhiteSpace(ImagePath))
                 {
-                    return "/imagess/material.png";
-
+                    return "/imagess/.jpg";
                 }
                 else
                 {
@@ -48,7 +44,8 @@ namespace WpfApp2.ApplicatinData
                 }
             }
         }
-
+        public Nullable<int> ColorID { get; set; }
+    
         public virtual Categories Categories { get; set; }
         public virtual Colors Colors { get; set; }
         public virtual Manufacturers Manufacturers { get; set; }
